@@ -7,20 +7,19 @@ public class InputTokenizer
     public string[] Parse(string expression)
     {
         string operators = "+-*/ ";
-        string nonNegativeOperators = "+*/ ";
         string input = expression;
         List<string> elements = new List<string>(); 
 
+        bool isLookingForOperator = false;
+
         for(int i = 0; i < input.Length;)
         {
-            string value = "";
-
-            value = input[i].ToString();
+            string value = input[i].ToString();
             
             bool nextIsNumber = true;
             bool isLookingForNumber = false;
 
-            if (nonNegativeOperators.Contains(value))
+            if (operators.Contains(value) && isLookingForOperator)
             {
                 isLookingForNumber = true;
             }
@@ -48,8 +47,12 @@ public class InputTokenizer
 
                     elements.Add(value);
                 }
+
+                
                 
             }while (nextIsNumber);
+
+            isLookingForOperator = !isLookingForOperator;
             
         }
 
